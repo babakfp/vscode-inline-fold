@@ -80,13 +80,6 @@ class ExtensionSettings {
         return supported
     }
 
-    public Regex(langId?: string): RegExp {
-        return RegExp(
-            this.Get<RegExp>(Settings.regex, langId),
-            this.Get<string>(Settings.regexFlags, langId),
-        )
-    }
-
     constructor() {}
 }
 

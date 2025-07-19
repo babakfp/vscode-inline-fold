@@ -88,16 +88,14 @@ export class Decorator {
             }
         }
 
-        const regEx: RegExp = ExtSettings.Regex(currentLangId)
+        const regex = ExtSettings.Get<
+            { pattern: string; flags: string; group: number }[]
+        >(Settings.regex, currentLangId)
         const unFoldOnLineSelect = ExtSettings.Get<boolean>(
             Settings.unfoldOnLineSelect,
             currentLangId,
         )
         const text = this.CurrentEditor.document.getText()
-        const regexGroup: number = ExtSettings.Get<number>(
-            Settings.regexGroup,
-            currentLangId,
-        ) as number | 1
         const matchDecorationType =
             this.DTOs.MaskDecorationTypeCache(currentLangId)
         const plainDecorationType = this.DTOs.PlainDecorationType()
@@ -106,62 +104,75 @@ export class Decorator {
         const foldRanges: DecorationOptions[] = []
         const unfoldRanges: Range[] = []
 
-        let match
-        while ((match = regEx.exec(text))) {
-            // if the matched content is undefined, skip it and continue to the next match
-            if (match && !match[regexGroup]) continue
+        regex.forEach((r) => {
+            if (!r.pattern) return
+            if (!r.flags) return
+            if (!r.group) return
 
-            const matched = match[regexGroup]
-            const foldIndex = match[0].lastIndexOf(matched)
-            const startPosition = this.startPositionLine(match.index, foldIndex)
-            const endPosition = this.endPositionLine(
-                match.index,
-                foldIndex,
-                matched.length,
-            )
-            const range: Range = new Range(startPosition, endPosition)
+            const regEx = new RegExp(r.pattern, r.flags)
 
-            /* Checking if the toggle command is active or not. without conflicts with default state settings.
-         If it is not active, it will remove all decorations. */
-            if (
-                !Cache.ShouldFold(
-                    this.CurrentEditor.document.uri.path,
-                    currentLangId,
+            let match
+            while ((match = regEx.exec(text))) {
+                // if the matched content is undefined, skip it and continue to the next match
+                if (match && !match[r.group]) continue
+
+                const matched = match[r.group]
+                const foldIndex = match[0].lastIndexOf(matched)
+                const startPosition = this.startPositionLine(
+                    match.index,
+                    foldIndex,
                 )
-            ) {
-                this.CurrentEditor.setDecorations(plainDecorationType, [])
-                break
-            }
-
-            /* Checking if the range is within the visible area of the editor plus a specified offset for a head decoration. */
-            if (
-                !(
-                    this.StartLine <= range.start.line
-                    && range.end.line <= this.EndLine
+                const endPosition = this.endPositionLine(
+                    match.index,
+                    foldIndex,
+                    matched.length,
                 )
-            ) {
-                continue
-            }
+                const range: Range = new Range(startPosition, endPosition)
 
-            /* Checking if the range is selected by the user.
-      first check is for single selection, second is for multiple cursor selections.
-      or if the user has enabled the unfoldOnLineSelect option. */
-            if (
-                this.CurrentEditor.selection.contains(range)
-                || this.CurrentEditor.selections.find((s) => range.contains(s))
-                || (unFoldOnLineSelect
-                    && this.CurrentEditor.selections.find(
-                        (s) => s.start.line === range.start.line,
-                    ))
-            ) {
-                unfoldRanges.push(range)
-            } else {
-                foldRanges.push({
-                    range,
-                    hoverMessage: "Content **" + matched + "**",
-                })
+                /* Checking if the toggle command is active or not. without conflicts with default state settings.
+                    If it is not active, it will remove all decorations. */
+                if (
+                    !Cache.ShouldFold(
+                        this.CurrentEditor.document.uri.path,
+                        currentLangId,
+                    )
+                ) {
+                    this.CurrentEditor.setDecorations(plainDecorationType, [])
+                    break
+                }
+
+                /* Checking if the range is within the visible area of the editor plus a specified offset for a head decoration. */
+                if (
+                    !(
+                        this.StartLine <= range.start.line
+                        && range.end.line <= this.EndLine
+                    )
+                ) {
+                    continue
+                }
+
+                /* Checking if the range is selected by the user.
+        first check is for single selection, second is for multiple cursor selections.
+        or if the user has enabled the unfoldOnLineSelect option. */
+                if (
+                    this.CurrentEditor.selection.contains(range)
+                    || this.CurrentEditor.selections.find((s) =>
+                        range.contains(s),
+                    )
+                    || (unFoldOnLineSelect
+                        && this.CurrentEditor.selections.find(
+                            (s) => s.start.line === range.start.line,
+                        ))
+                ) {
+                    unfoldRanges.push(range)
+                } else {
+                    foldRanges.push({
+                        range,
+                        hoverMessage: "Content **" + matched + "**",
+                    })
+                }
             }
-        }
+        })
 
         this.CurrentEditor.setDecorations(unfoldDecorationType, unfoldRanges)
         this.CurrentEditor.setDecorations(matchDecorationType, foldRanges)
