@@ -2,7 +2,7 @@
     "name": "inline-fold",
     "displayName": "Inline fold",
     "description": "A custom decorator that \"fold\" matching content in single line",
-    "icon": "res/icon.png",
+    "icon": "./icon.png",
     "version": "0.2.6",
     "publisher": "moalamri",
     "homepage": "https://github.com/moalamri/vscode-inline-fold",
