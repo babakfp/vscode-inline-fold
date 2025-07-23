@@ -89,7 +89,12 @@ export class Decorator {
         }
 
         const regex = ExtSettings.Get<
-            { pattern: string; flags: string; group: number }[]
+            {
+                pattern?: string
+                flags?: string
+                group?: number
+                languageId?: string
+            }[]
         >(Settings.regex, currentLangId)
         const unFoldOnLineSelect = ExtSettings.Get<boolean>(
             Settings.unfoldOnLineSelect,
@@ -169,7 +174,8 @@ export class Decorator {
                     foldRanges.push({
                         range,
                         hoverMessage: {
-                            language: "plaintext",
+                            language:
+                                r.languageId || currentLangId || "plaintext",
                             value: matched,
                         },
                     })
