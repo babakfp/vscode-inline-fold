@@ -168,7 +168,10 @@ export class Decorator {
                 } else {
                     foldRanges.push({
                         range,
-                        hoverMessage: "Content **" + matched + "**",
+                        hoverMessage: {
+                            language: "plaintext",
+                            value: matched,
+                        },
                     })
                 }
             }
