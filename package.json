@@ -85,6 +85,7 @@
                 },
                 "inlineFold.regex": {
                     "type": "array",
+                    "description": "Regex to match.",
                     "items": {
                         "type": "object",
                         "properties": {
