@@ -1,16 +1,16 @@
 {
-    "name": "inline-fold",
-    "displayName": "Inline fold",
+    "name": "foldy",
+    "displayName": "Foldy",
     "description": "A custom decorator that \"fold\" matching content in single line",
     "icon": "./icon.png",
     "version": "0.2.6",
-    "publisher": "moalamri",
-    "homepage": "https://github.com/moalamri/vscode-inline-fold",
-    "bugs": "https://github.com/moalamri/vscode-inline-fold/issues",
+    "publisher": "babakfp",
+    "homepage": "https://github.com/babakfp/foldy",
+    "bugs": "https://github.com/babakfp/foldy/issues",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/moalamri/vscode-inline-fold"
+        "url": "https://github.com/babakfp/foldy"
     },
     "engines": {
         "vscode": "^1.74.0"
@@ -297,15 +297,5 @@
         "@types/vscode": "1.74.0",
         "prettier": "3.6.2",
         "typescript": "4.9.4"
-    },
-    "__metadata": {
-        "id": "4dc4b505-dda3-4ac6-b839-397f8cf0adcc",
-        "publisherDisplayName": "Mohammed Alamri",
-        "publisherId": "41376028-10e6-4784-aff4-9c6be1c5c66e",
-        "isPreReleaseVersion": false,
-        "targetPlatform": "undefined",
-        "updated": true,
-        "preRelease": false,
-        "installedTimestamp": 1657117103571
     }
 }
