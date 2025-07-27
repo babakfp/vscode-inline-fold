@@ -3,7 +3,7 @@
     "displayName": "Foldy",
     "description": "Fold long code blocks in your editor.",
     "icon": "./icon.png",
-    "version": "0.2.6",
+    "version": "0.0.1",
     "publisher": "babakfp",
     "homepage": "https://github.com/babakfp/foldy",
     "bugs": "https://github.com/babakfp/foldy/issues",
