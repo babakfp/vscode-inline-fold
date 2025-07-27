@@ -216,12 +216,7 @@
                     "type": "string",
                     "scope": "language-overridable",
                     "description": "The mask that covers the folded text",
-                    "default": "◦◦◦",
-                    "examples": [
-                        "◦◦◦",
-                        "▶▶▶",
-                        "⌨"
-                    ]
+                    "default": "..."
                 },
                 "inlineFold.maskColor": {
                     "type": "string",
