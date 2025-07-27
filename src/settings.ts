@@ -40,7 +40,7 @@ class ExtensionSettings {
      */
     private getLanguagesWithRegex(): string[] {
         // skip unnecessary keys excludedSettings
-        const excludedSettings: string[] = ["inlineFold", "supportedLanguages"]
+        const excludedSettings: string[] = ["foldy", "supportedLanguages"]
         const settings = Object.values(Settings).filter(
             (v) => !excludedSettings.includes(v),
         )

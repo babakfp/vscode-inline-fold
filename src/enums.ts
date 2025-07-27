@@ -1,9 +1,9 @@
 export enum Commands {
-    InlineFoldToggle = "inlineFold.toggle",
-    InlineFoldClearCache = "inlineFold.clearCache",
+    InlineFoldToggle = "foldy.toggle",
+    InlineFoldClearCache = "foldy.clearCache",
 }
 export enum Settings {
-    identifier = "inlineFold",
+    identifier = "foldy",
     autoFold = "autoFold",
     regex = "regex",
     maskChar = "maskChar",
