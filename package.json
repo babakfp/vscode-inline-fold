@@ -1,7 +1,7 @@
 {
     "name": "foldy",
     "displayName": "Foldy",
-    "description": "A custom decorator that \"fold\" matching content in single line",
+    "description": "Fold long code blocks in your editor.",
     "icon": "./icon.png",
     "version": "0.2.6",
     "publisher": "babakfp",
