@@ -31,7 +31,7 @@
             },
             {
                 "command": "foldy.clearCache",
-                "title": "Foldy: Clear session cache"
+                "title": "Foldy: Clear Session Cache"
             }
         ],
         "configuration": {
