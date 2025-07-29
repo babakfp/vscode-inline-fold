@@ -211,11 +211,7 @@
                     "type": "string",
                     "scope": "language-overridable",
                     "description": "The color of the covering mask in hex.",
-                    "default": "#68D7AC",
-                    "examples": [
-                        "#68D7AC",
-                        "#FF0000"
-                    ]
+                    "default": "#68D7AC"
                 },
                 "foldy.unfoldedOpacity": {
                     "type": "number",
