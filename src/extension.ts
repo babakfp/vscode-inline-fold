@@ -96,5 +96,5 @@ export function activate(context: ExtensionContext) {
 
 // this method is called when your extension is deactivated
 export function deactivate(context: ExtensionContext) {
-    context.subscriptions.forEach((d) => d.dispose())
+    context.subscriptions.forEach((s) => s.dispose())
 }
